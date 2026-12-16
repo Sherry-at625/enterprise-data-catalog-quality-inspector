@@ -1,0 +1,67 @@
+﻿表,字段,取值,条数,占比%
+orders,channel,'线上',10351,39.82
+orders,channel,'线下',7404,28.48
+orders,channel,'小程序',5427,20.88
+orders,channel,'电商',1228,4.72
+orders,channel,'线上商城',809,3.11
+orders,channel,'小程序 ',514,1.98
+orders,channel,'OFFLINE',264,1.02
+orders,order_status,'已完成',21266,81.8
+orders,order_status,'已退款',2030,7.81
+orders,order_status,'待支付',1375,5.29
+orders,order_status,'已取消',1326,5.1
+orders,store_id,nan,18153,69.83
+orders,store_id,'S02',1323,5.09
+orders,store_id,'S01',1318,5.07
+orders,store_id,'S06',1280,4.92
+orders,store_id,'S05',1272,4.89
+orders,store_id,'S04',1242,4.78
+orders,store_id,'S03',1233,4.74
+orders,store_id,'S99',176,0.68
+customers,gender,'女',1244,49.76
+customers,gender,'男',1214,48.56
+customers,gender,'未知',42,1.68
+customers,member_level,'金卡',639,25.56
+customers,member_level,'铂金',632,25.28
+customers,member_level,'普通',624,24.96
+customers,member_level,'银卡',605,24.2
+customers,city,'南京',271,10.84
+customers,city,'嘉兴',252,10.08
+customers,city,'常州',249,9.96
+customers,city,'合肥',247,9.88
+customers,city,'苏州',246,9.84
+customers,city,'宁波',245,9.8
+customers,city,'杭州',244,9.76
+customers,city,'上海',237,9.48
+customers,city,'无锡',235,9.4
+customers,city,'温州',213,8.52
+customers,city,nan,61,2.44
+products,category,'家居纺织',57,14.25
+products,category,'个护清洁',56,14.0
+products,category,'运动户外',47,11.75
+products,category,'文具办公',46,11.5
+products,category,'食品饮料',44,11.0
+products,category,'家用电器',41,10.25
+products,category,'数码配件',38,9.5
+products,category,'厨房用品',37,9.25
+products,category,'厨房用品 ',4,1.0
+products,category,'Food & Beverage',4,1.0
+products,category,'Home Textile',4,1.0
+products,category,'Personal Care',4,1.0
+products,category,'Digital',2,0.5
+products,category,'家居纺织 ',2,0.5
+products,category,'数码配件 ',2,0.5
+products,category,'Kitchen',2,0.5
+products,category,'食品饮料 ',2,0.5
+products,category,'Sports',2,0.5
+products,category,'家电',2,0.5
+products,category,'Stationery',2,0.5
+products,category,'Home Appliance',1,0.25
+products,category,'个护清洁 ',1,0.25
+products,status,'在售',322,80.5
+products,status,'停售',44,11.0
+products,status,'缺货',34,8.5
+refunds,refund_reason,'其他',54,27.0
+refunds,refund_reason,'七天无理由',52,26.0
+refunds,refund_reason,'发错货',52,26.0
+refunds,refund_reason,'质量问题',42,21.0
