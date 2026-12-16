@@ -1,0 +1,98 @@
+== 读取结果 ==
+orders: 25997 行 × 14 列
+   列名: order_id,line_no,order_date,customer_id,product_id,quantity,unit_price,discount_rate,pay_amount,cost_amount,channel,store_id,order_status,created_at
+customers: 2500 行 × 9 列
+   列名: customer_id,customer_name,gender,phone,email,city,register_date,member_level,birthday
+products: 400 行 × 8 列
+   列名: product_id,product_name,category,unit_price,cost_price,status,created_at,updated_at
+refunds: 200 行 × 6 列
+   列名: refund_id,order_id,line_no,refund_date,refund_amount,refund_reason
+customers_v2: 2500 行 × 11 列
+   列名: customer_id,customer_name,gender,phone,email,city,register_date,member_level,birthday,is_blacklist,prefer_channel
+
+== 粒度 / 候选主键 ==
+orders: order_id 唯一数 = 18000 ; order_id+line_no 唯一数 = 25747 ; 全表行数 = 25997
+orders: 多行订单数(order_id 出现>1) = 6435 ; 单行订单数 = 11565 ; 每单最大行数 = 4
+orders: order_id+line_no 完全重复行数 = 500
+orders: 全字段完全重复行数 = 500
+customers: customer_id 唯一数 = 2500 ; 行数 = 2500 ; 重复行数 = 0
+products: product_id 唯一数 = 400 ; 行数 = 400 ; 重复行数 = 0
+
+== 缺失率（空单元格） ==
+  orders.customer_id: 1020 / 25997 = 3.92%
+  orders.cost_amount: 1327 / 25997 = 5.1%
+  orders.store_id: 18153 / 25997 = 69.83%
+  customers.phone: 114 / 2500 = 4.56%
+  customers.email: 716 / 2500 = 28.64%
+  customers.city: 61 / 2500 = 2.44%
+
+== 枚举实际取值（repr 显示空格） ==
+  orders.channel 实际写法数 = 7: '线上'×10351, '线下'×7404, '小程序'×5427, '电商'×1228, '线上商城'×809, '小程序 '×514, 'OFFLINE'×264
+  orders.order_status 实际写法数 = 4: '已完成'×21266, '已退款'×2030, '待支付'×1375, '已取消'×1326
+  orders.store_id 实际写法数 = 7: 'S02'×1323, 'S01'×1318, 'S06'×1280, 'S05'×1272, 'S04'×1242, 'S03'×1233, 'S99'×176
+  customers.gender 实际写法数 = 3: '女'×1244, '男'×1214, '未知'×42
+  customers.member_level 实际写法数 = 4: '金卡'×639, '铂金'×632, '普通'×624, '银卡'×605
+  customers.city 实际写法数 = 10: '南京'×271, '嘉兴'×252, '常州'×249, '合肥'×247, '苏州'×246, '宁波'×245, '杭州'×244, '上海'×237, '无锡'×235, '温州'×213
+  products.category 实际写法数 = 22: '家居纺织'×57, '个护清洁'×56, '运动户外'×47, '文具办公'×46, '食品饮料'×44, '家用电器'×41, '数码配件'×38, '厨房用品'×37, '厨房用品 '×4, 'Food & Beverage'×4, 'Home Textile'×4, 'Personal Care'×4, 'Digital'×2, '家居纺织 '×2, '数码配件 '×2, 'Kitchen'×2, '食品饮料 '×2, 'Sports'×2, '家电'×2, 'Stationery'×2, 'Home Appliance'×1, '个护清洁 '×1
+  products.status 实际写法数 = 3: '在售'×322, '停售'×44, '缺货'×34
+  refunds.refund_reason 实际写法数 = 4: '其他'×54, '七天无理由'×52, '发错货'×52, '质量问题'×42
+
+== 参照完整性 ==
+orders.customer_id 孤儿行数 = 277 ; 涉及客户号 = ['C99999']
+orders.product_id 孤儿行数 = 515 ; 涉及商品号 = ['P9999']
+refunds.order_id 无法关联订单的行数 = 15 ; 退款单数 = 200
+refunds 精确到订单行的行数 = 185 ; 仅订单号存在但行号不匹配 = 0
+
+== 日期写法分布 ==
+  orders.order_date 模式数=5: "9999-99-99"×25205, "9999/99/99"×345, "9999.99.99"×249, "9999年99月99日"×115, "99/99/9999"×83
+  orders.created_at 模式数=1: "9999-99-99 99:99:99"×25997
+  customers.register_date 模式数=5: "9999-99-99"×1817, "9999/99/99"×297, "9999.99.99"×210, "9999年99月99日"×105, "99/99/9999"×71
+  customers.birthday 模式数=5: "9999-99-99"×1784, "9999/99/99"×295, "9999.99.99"×234, "9999年99月99日"×109, "99/99/9999"×78
+  products.created_at 模式数=1: "9999-99-99"×400
+  products.updated_at 模式数=1: "9999-99-99"×400
+  refunds.refund_date 模式数=1: "9999-99-99"×200
+
+== 数值字段与金额勾稽 ==
+quantity 分布: min=-1 max=5 非正整数=522 空=0
+discount_rate 分布: min=0.0 max=1.5 越界(<=0或>=1)=837
+unit_price: min=-3272.56 max=3292.37 非正=265
+pay_amount: min=-13458.5 max=16232.1 非正=1176 空=0
+cost_amount: 空=1327 非正=494 大于pay_amount=1129
+勾稽: pay_amount 与 unit_price*qty*(1-discount) 差异>0.05 的行数 = 395 ; 差异合计 = -3253.87
+订单成交单价 ≠ 商品标准价 的行数 = 25480 ; 其中低于标准价 = 12699 ; 高于标准价 = 12781
+勾稽差异 TOP10:
+       order_id line_no  unit_price  quantity  discount_rate  pay_amount  calc_amount     diff
+77   O202503109       2      536.92         5           0.07     2078.87      2496.68  -417.81
+84   O202608129       1      399.39         3           0.14      999.41      1030.43   -31.02
+167  O202513256       1     1692.37         4           0.12     5987.13      5957.14    29.99
+208  O202510778       1     1872.66         4           0.10     7783.08      6741.58  1041.50
+253  O202507172       3     1179.86         2           0.14     2370.26      2029.36   340.90
+353  O202617010       1     2157.48         4           0.06     7116.05      8112.12  -996.07
+507  O202605143       1     1689.06         1           0.03     1653.91      1638.39    15.52
+537  O202605357       1     1349.33         1           0.30     1045.11       944.53   100.58
+621  O202515555       1      898.34         3           0.11     2707.47      2398.57   308.90
+641  O202616058       1       59.08         1           0.25       49.76        44.31     5.45
+
+== 时间倒挂 / 未来日期（基准日 2026-12-01） ==
+orders 时间倒挂(created_at < order_date 的日期部分) 行数 = 290
+orders created_at 晚于基准日 行数 = 195 ; order_date 晚于基准日 行数 = 192
+order_date 范围 = 2025-01-01 00:00:00 ~ 2027-06-28 00:00:00
+created_at 范围 = 2024-12-30 20:04:00 ~ 2027-06-28 19:59:00
+customers register_date 空=105 无法解析=105 范围=2023-01-02 00:00:00~2026-10-31 00:00:00
+customers birthday 空=109 无法解析=109
+订单日期早于客户注册日期的行数 = 5395
+
+== 抽样 40 行（pandas sample n=40, random_state=20261015） ==
+pandas 版本 = 3.0.6 ；抽样行索引前10 = [585, 1523, 2523, 3716, 4320, 5198, 5666, 6609, 7437, 7708]
+RandomState(20261015).choice 前10 = [585, 1523, 2523, 3716, 4320, 5198, 5666, 6609, 7437, 7708]
+两种实现交集大小 = 40
+
+== 反证数字 ==
+channel 实际写法数（去重，不含空） = 7
+channel 去空格统一大小写后的写法数 = 6
+cash: store_id 空值行数 = 18153
+线上/电商类渠道但 store_id 有值的行数（待验证口径） = 176
+线下渠道但 store_id 为空的记录数 = 0
+cost_amount 空值行数占比 = 5.10%
+customer_id 空值行数 = 1020
+孤儿客户行数 = 277 占非空 customer_id 比例 = 1.11%
