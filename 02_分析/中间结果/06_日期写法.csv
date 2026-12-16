@@ -1,0 +1,20 @@
+﻿表,字段,写法模式,条数,占比%
+orders,order_date,9999-99-99,25205,96.95
+orders,order_date,9999/99/99,345,1.33
+orders,order_date,9999.99.99,249,0.96
+orders,order_date,9999年99月99日,115,0.44
+orders,order_date,99/99/9999,83,0.32
+orders,created_at,9999-99-99 99:99:99,25997,100.0
+customers,register_date,9999-99-99,1817,72.68
+customers,register_date,9999/99/99,297,11.88
+customers,register_date,9999.99.99,210,8.4
+customers,register_date,9999年99月99日,105,4.2
+customers,register_date,99/99/9999,71,2.84
+customers,birthday,9999-99-99,1784,71.36
+customers,birthday,9999/99/99,295,11.8
+customers,birthday,9999.99.99,234,9.36
+customers,birthday,9999年99月99日,109,4.36
+customers,birthday,99/99/9999,78,3.12
+products,created_at,9999-99-99,400,100.0
+products,updated_at,9999-99-99,400,100.0
+refunds,refund_date,9999-99-99,200,100.0
